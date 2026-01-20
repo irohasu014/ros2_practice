@@ -1,3 +1,5 @@
+import os
+from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'ros2_basic'
@@ -10,6 +12,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', 'ros2_basic', 'launch'), glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -28,6 +31,8 @@ setup(
         'cmd_vel_publisher = ros2_basic.cmd_vel_publisher:main',
         'pose_subscriber = ros2_basic.pose_subscriber:main',
         'wall_stop_controller = ros2_basic.wall_stop_controller:main',
+        'cmdvel_odom_node = kame_control.cmdvel_odom_node:main'
+        'nav2_two_goals = kame_ccontrol.nav2_two_goals:main'
     	],
     },
 )
